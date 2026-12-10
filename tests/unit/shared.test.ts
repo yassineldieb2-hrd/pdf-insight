@@ -3,7 +3,7 @@ import { chunkPages } from '../../shared/chunking.ts';
 import { createVerifier } from '../../shared/evidence.ts';
 import { sanitizePages } from '../../shared/injection.ts';
 import { amountKey, mergeOutputs, uniqueBy } from '../../shared/merge.ts';
-import { containsNumber, parseLocaleNumber } from '../../shared/text.ts';
+import { containsNumber, joinSentences, parseLocaleNumber } from '../../shared/text.ts';
 import type { PageText } from '../../shared/api.ts';
 import { modelOutput } from '../helpers.ts';
 
@@ -23,6 +23,13 @@ describe('Polish and English numbers', () => {
   it('does not match a number that is only part of a larger one', () => {
     expect(containsNumber('opłata 21 000 zł', 1)).toBe(false);
     expect(containsNumber('wartość wynosi 1 PLN', 1)).toBe(true);
+  });
+});
+
+describe('summary length', () => {
+  it('keeps whole items within five sentences', () => {
+    const items = ['A to firma sp. z o.o. z Gdańska.', 'Dwa.', 'Trzy.', 'Cztery.', 'Pięć. Sześć.'];
+    expect(joinSentences(items, 5)).toBe('A to firma sp. z o.o. z Gdańska. Dwa. Trzy. Cztery.');
   });
 });
 

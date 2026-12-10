@@ -10,7 +10,7 @@ import {
   type OutputLimits,
 } from '../../shared/modelOutput.ts';
 import { analysisResultSchema, type AnalysisResult } from '../../shared/schema.ts';
-import { containsMoney, containsNumber, normalizeText } from '../../shared/text.ts';
+import { containsMoney, containsNumber, joinSentences, normalizeText } from '../../shared/text.ts';
 import { MERGE_PROMPT, SYSTEM_PROMPT } from './prompts/system.ts';
 import type { Provider } from './providers/types.ts';
 
@@ -188,7 +188,7 @@ export async function analyze(
       title: output.title,
       date: output.date,
     },
-    summary: output.summarySentences.map((s) => s.trim()).join(' '),
+    summary: joinSentences(output.summarySentences, 5),
     keyPoints: output.keyPoints.map((k) => k.text),
     entities: {
       organizations: uniqueBy(output.organizations, normalizeText),

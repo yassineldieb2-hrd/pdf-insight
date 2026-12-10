@@ -110,12 +110,13 @@ node --use-system-ca scripts/live-test.ts plik.pdf   # prawdziwy model
 
 ### Wyniki (10.12.2026, lokalnie, Windows 11)
 
-| Zestaw                                                        | Wynik                          | Model AI |
-| ------------------------------------------------------------- | ------------------------------ | -------- |
-| Lint, Prettier, typecheck, build                              | bez błędów                     | —        |
-| Vitest: 64 testy                                              | zaliczone                      | atrapa   |
-| Playwright: 14 testów (desktop i 360 px), w tym prawdziwy OCR | zaliczone                      | atrapa   |
-| Test na żywo z docelowym dostawcą (Gemini)                    | **nie wykonany** (brak klucza) | —        |
+| Zestaw                                                         | Wynik                                                                                    | Model AI           |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------ |
+| Lint, Prettier, typecheck, build                               | bez błędów                                                                               | —                  |
+| Vitest: 64 testy                                               | zaliczone                                                                                | atrapa             |
+| Playwright: 14 testów (desktop i 360 px), w tym prawdziwy OCR  | zaliczone                                                                                | atrapa             |
+| Test na żywo: lokalny Qwen3 4B (Ollama), `public/przyklad.pdf` | JSON poprawny za 1. razem, cytaty kwot i dat potwierdzone, 118 s; błędy jakości w AI_LOG | prawdziwy, lokalny |
+| Test na żywo z docelowym dostawcą (Gemini)                     | **nie wykonany** (brak klucza)                                                           | —                  |
 
 Testy z dokumentem rekrutacyjnym wymagają lokalnej kopii w `tests/fixtures/private/test.pdf` (nie jest w repozytorium); w CI są pomijane.
 

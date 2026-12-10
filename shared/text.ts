@@ -43,3 +43,24 @@ export function containsMoney(text: string, value: number): boolean {
     return CURRENCY_MARK.test(after) || CURRENCY_MARK.test(before);
   });
 }
+
+// A full stop after these is usually not the end of a sentence.
+const BOUNDARY =
+  /(?<!\b(?:sp|z|o|S|A|r|nr|ul|art|ust|pkt|tj|np|dr|inż|godz|ok|poz|Sp))[.!?]+\s+(?=\p{Lu})/gu;
+
+const countSentences = (text: string): number => text.trim().split(BOUNDARY).length;
+
+/**
+ * The model may pack two sentences into one array item. Whole items are kept
+ * while the total stays within the limit, so no sentence is ever cut in half.
+ */
+export function joinSentences(items: readonly string[], max: number): string {
+  const kept: string[] = [];
+  let total = 0;
+  for (const item of items) {
+    total += countSentences(item);
+    if (kept.length && total > max) break;
+    kept.push(item.trim());
+  }
+  return kept.join(' ');
+}
