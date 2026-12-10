@@ -1,0 +1,18 @@
+node_modules/
+dist/
+public/ocr/
+public/pdfjs/
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
+test-results/
+playwright-report/
+# Recruitment materials are not redistributed
+*Brief_Vibe_Coder*.pdf
+*Test_PDF_Insight*.pdf
+tests/fixtures/private/
+# Local-only candidate notes
+docs/local/
