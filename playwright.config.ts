@@ -7,6 +7,8 @@ export default defineConfig({
   testDir: 'tests/e2e',
   timeout: 120_000,
   workers: 2,
+  // Annotations make a CI failure readable without downloading logs.
+  reporter: process.env.CI ? [['github'], ['list']] : 'list',
   use: { baseURL },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
