@@ -110,19 +110,19 @@ node --use-system-ca scripts/live-test.ts plik.pdf   # prawdziwy model
 
 ### Wyniki (10.12.2026, lokalnie, Windows 11)
 
-| Zestaw                                                         | Wynik                                                                                    | Model AI           |
-| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------ |
-| Lint, Prettier, typecheck, build                               | bez błędów                                                                               | —                  |
-| Vitest: 64 testy                                               | zaliczone                                                                                | atrapa             |
-| Playwright: 14 testów (desktop i 360 px), w tym prawdziwy OCR  | zaliczone                                                                                | atrapa             |
-| Test na żywo: lokalny Qwen3 4B (Ollama), `public/przyklad.pdf` | JSON poprawny za 1. razem, cytaty kwot i dat potwierdzone, 118 s; błędy jakości w AI_LOG | prawdziwy, lokalny |
-| Test na żywo z docelowym dostawcą (Gemini)                     | **nie wykonany** (brak klucza)                                                           | —                  |
+| Zestaw                                                                      | Wynik                                                                                                   | Model AI           |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------ |
+| Lint, Prettier, typecheck, build                                            | bez błędów                                                                                              | —                  |
+| Vitest: 66 testów                                                           | zaliczone                                                                                               | atrapa             |
+| Playwright: 14 testów (desktop i 360 px), w tym prawdziwy OCR               | zaliczone                                                                                               | atrapa             |
+| Test na żywo: lokalny Qwen3 4B (Ollama), `public/przyklad.pdf`              | JSON poprawny za 1. razem, cytaty kwot i dat potwierdzone, 118 s; błędy jakości w AI_LOG                | prawdziwy, lokalny |
+| Test na żywo (11.12): Gemini, dokument testowy 12 stron, przeglądarka z OCR | zmiana ze skanu (13 100 PLN od 2027-04-01, 135 użytkowników), kwoty i odrzucenie 1 PLN poprawne; 29,2 s | prawdziwy          |
 
 Testy z dokumentem rekrutacyjnym wymagają lokalnej kopii w `tests/fixtures/private/test.pdf` (nie jest w repozytorium); w CI są pomijane.
 
 ## Wydajność
 
-Zmierzone w Chromium na komputerze deweloperskim, z atrapą modelu: dokument testowy (12 stron, w tym 1 strona OCR) przechodzi ekstrakcję, OCR i walidację w ok. 4 s. Czas odpowiedzi prawdziwego modelu i łączny czas względem celu 30 s **nie zostały jeszcze zmierzone**.
+Zmierzone 11.12.2026 na dokumencie testowym (12 stron, 1 strona OCR): z prawdziwym Gemini **29,2 s** łącznie, w tym 26,8 s AI (dwa pierwsze modele zwróciły 503 z powodu przeciążenia, odpowiedział trzeci). Z atrapą modelu ekstrakcja, OCR i walidacja trwają ok. 4 s. To pojedynczy pomiar; przy przeciążeniu darmowego planu czas może przekroczyć 30 s.
 
 ## Prywatność
 
@@ -130,18 +130,18 @@ Pliki PDF nie opuszczają przeglądarki. Tekst stron jest wysyłany do backendu 
 
 ## Zgodność z wymaganiami
 
-| ID   | Wymaganie                                 | Status                                                        |
-| ---- | ----------------------------------------- | ------------------------------------------------------------- |
-| F-01 | Wgrywanie PDF, maks. 10 MB                | zaimplementowane i przetestowane                              |
-| F-02 | Odczyt tekstu                             | zaimplementowane i przetestowane                              |
-| F-03 | Podsumowanie 3–5 zdań                     | zaimplementowane; jakość na docelowym modelu niezweryfikowana |
-| F-04 | JSON wg schematu, Zod, 1 ponowienie       | zaimplementowane i przetestowane (atrapa)                     |
-| F-05 | Widok, podgląd, pobranie JSON             | zaimplementowane i przetestowane                              |
-| F-06 | Stany: pusty, ładowanie, błąd, ponowienie | zaimplementowane i przetestowane                              |
-| F-07 | Publiczne demo                            | **nie wdrożone**                                              |
-| F-08 | Długie dokumenty                          | zaimplementowane i przetestowane (atrapa)                     |
-| F-09 | Historia analiz                           | zaimplementowane i przetestowane                              |
-| F-10 | OCR                                       | zaimplementowane i przetestowane (prawdziwy OCR)              |
+| ID   | Wymaganie                                 | Status                                           |
+| ---- | ----------------------------------------- | ------------------------------------------------ |
+| F-01 | Wgrywanie PDF, maks. 10 MB                | zaimplementowane i przetestowane                 |
+| F-02 | Odczyt tekstu                             | zaimplementowane i przetestowane                 |
+| F-03 | Podsumowanie 3–5 zdań                     | zaimplementowane i sprawdzone na Gemini          |
+| F-04 | JSON wg schematu, Zod, 1 ponowienie       | zaimplementowane i przetestowane (atrapa)        |
+| F-05 | Widok, podgląd, pobranie JSON             | zaimplementowane i przetestowane                 |
+| F-06 | Stany: pusty, ładowanie, błąd, ponowienie | zaimplementowane i przetestowane                 |
+| F-07 | Publiczne demo                            | **nie wdrożone**                                 |
+| F-08 | Długie dokumenty                          | zaimplementowane i przetestowane (atrapa)        |
+| F-09 | Historia analiz                           | zaimplementowane i przetestowane                 |
+| F-10 | OCR                                       | zaimplementowane i przetestowane (prawdziwy OCR) |
 
 ## Znane ograniczenia
 

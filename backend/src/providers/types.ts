@@ -15,4 +15,6 @@ export interface ProviderEnv {
   AI_MODEL?: string;
   AI_API_KEY?: string;
   AI_BASE_URL?: string;
+  /** Comma-separated Gemini models to try when the main one is overloaded. */
+  AI_FALLBACK_MODELS?: string;
 }

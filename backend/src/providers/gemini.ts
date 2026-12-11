@@ -25,6 +25,8 @@ export function geminiProvider(apiKey: string, model: string): Provider {
           system_instruction: system,
           input,
           response_format: { type: 'text', mime_type: 'application/json', schema },
+          // Extraction needs little deliberation; low thinking keeps latency down.
+          generation_config: { thinking_level: 'low' },
           // Do not keep the document in the provider's interaction history.
           store: false,
         },

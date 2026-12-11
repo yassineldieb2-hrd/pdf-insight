@@ -95,3 +95,18 @@ describe('worker', () => {
     expect(response.status).toBe(503);
   });
 });
+
+describe('model fallback', () => {
+  it('tries the next model when one is overloaded', async () => {
+    const models: string[] = [];
+    vi.stubGlobal('fetch', async (_url: string, init: RequestInit) => {
+      models.push((JSON.parse(init.body as string) as { model: string }).model);
+      return models.length === 1
+        ? new Response('{}', { status: 503 })
+        : gemini(JSON.stringify(modelOutput()));
+    });
+    const response = await handle(post(request()), { ...env, AI_FALLBACK_MODELS: 'backup' });
+    expect(response.status).toBe(200);
+    expect(models).toEqual(['test-model', 'backup']);
+  });
+});
