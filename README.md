@@ -2,8 +2,8 @@
 
 Aplikacja webowa, która wczytuje plik PDF, tworzy krótkie podsumowanie i zamienia treść w uporządkowane dane JSON. Tekst i OCR są przetwarzane w przeglądarce; do modelu AI trafia wyłącznie wyodrębniony tekst, po wyraźnej zgodzie użytkownika.
 
-**Demo:** jeszcze nie wdrożone (patrz „Wdrożenie”).
-**Zrzuty ekranu:** zostaną dodane po integracji docelowego interfejsu. Obecny interfejs jest tymczasowy i służy do testowania funkcji.
+**Demo:** https://yassineldieb2-hrd.github.io/pdf-insight/
+**Wygląd:** kolory, typografia i układ kart według projektu z Google Stitch (przeniesione jako CSS, bez kopiowania kodu ekranów).
 
 ## Architektura
 
@@ -28,7 +28,7 @@ flowchart LR
 | -------------- | ----------------------------------------------------------------------------- |
 | `shared/`      | Schematy Zod, wykrywanie instrukcji, weryfikacja dowodów, chunking, selektory |
 | `backend/src/` | Worker, pipeline analizy, adaptery dostawców AI, prompt systemowy             |
-| `src/`         | Hooki, ekstrakcja PDF, OCR, tymczasowe komponenty                             |
+| `src/`         | Hooki, ekstrakcja PDF, OCR, komponenty interfejsu                             |
 | `tests/`       | Vitest (jednostkowe i backend), Playwright (przeglądarka)                     |
 
 ## Stack
@@ -138,7 +138,7 @@ Pliki PDF nie opuszczają przeglądarki. Tekst stron jest wysyłany do backendu 
 | F-04 | JSON wg schematu, Zod, 1 ponowienie       | zaimplementowane i przetestowane (atrapa)        |
 | F-05 | Widok, podgląd, pobranie JSON             | zaimplementowane i przetestowane                 |
 | F-06 | Stany: pusty, ładowanie, błąd, ponowienie | zaimplementowane i przetestowane                 |
-| F-07 | Publiczne demo                            | **nie wdrożone**                                 |
+| F-07 | Publiczne demo                            | wdrożone (GitHub Pages + Cloudflare Workers)     |
 | F-08 | Długie dokumenty                          | zaimplementowane i przetestowane (atrapa)        |
 | F-09 | Historia analiz                           | zaimplementowane i przetestowane                 |
 | F-10 | OCR                                       | zaimplementowane i przetestowane (prawdziwy OCR) |

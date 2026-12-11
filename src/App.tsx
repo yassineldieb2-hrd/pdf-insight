@@ -9,7 +9,7 @@ import { useDocumentViewer } from './hooks/useDocumentViewer.ts';
 
 const BUSY = new Set(['extracting', 'ocr', 'analyzing', 'validating']);
 
-/** Temporary test interface. All behaviour lives in the hooks. */
+/** Presentation only. All behaviour lives in the hooks. */
 export function App() {
   const analysis = useAnalysis();
   const history = useAnalysisHistory();
@@ -39,6 +39,15 @@ export function App() {
   return (
     <main>
       <h1>PDF Insight</h1>
+      {!file && !result && (
+        <header className="hero">
+          <h2>Zrozum dokument w kilka chwil.</h2>
+          <p>
+            Prześlij umowę, ofertę lub fakturę w PDF. Otrzymasz podsumowanie, kluczowe kwoty i daty
+            ze wskazaniem strony.
+          </p>
+        </header>
+      )}
       <Upload onFile={(f) => void analysis.selectFile(f)} />
       <p>
         <button type="button" className="link" onClick={() => void loadExample()}>
@@ -74,6 +83,7 @@ export function App() {
           <p>
             <button
               type="button"
+              className="primary"
               disabled={!consent}
               onClick={() => void analysis.analyze(consent)}
             >

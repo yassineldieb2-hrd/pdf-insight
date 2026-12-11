@@ -4,7 +4,7 @@
 
 - **Claude Code** (model Claude Sonnet 5.5): analiza briefu i dokumentu testowego, kod, testy, dokumentacja.
 - Podagent Claude do sprawdzenia aktualnej dokumentacji Gemini i Cloudflare.
-- Google Stitch: projekt interfejsu przygotowany osobno, **jeszcze nie zintegrowany**.
+- Google Stitch: projekt interfejsu przygotowany osobno; z niego przeniesiono kierunek wizualny (kolory, fonty, karty) jako CSS.
 
 ## Kluczowe prompty
 

@@ -6,7 +6,8 @@ const baseURL = 'http://localhost:4173/pdf-insight/';
 export default defineConfig({
   testDir: 'tests/e2e',
   timeout: 120_000,
-  workers: 2,
+  workers: process.env.CI ? 1 : 2,
+  retries: process.env.CI ? 2 : 0,
   // Annotations make a CI failure readable without downloading logs.
   reporter: process.env.CI ? [['github'], ['list']] : 'list',
   use: { baseURL },

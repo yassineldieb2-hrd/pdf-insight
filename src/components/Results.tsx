@@ -68,7 +68,7 @@ export function Results({ result, onShowPage }: Props) {
   const { json, copy, copyStatus, download } = useJsonExport(result);
   const { document: doc, entities, insights } = result;
   return (
-    <div>
+    <div className="results">
       <h2>{doc.title ?? doc.fileName}</h2>
       <dl>
         <dt>Plik</dt>
@@ -163,7 +163,7 @@ export function Results({ result, onShowPage }: Props) {
       </Section>
 
       <Section title="JSON">
-        <button type="button" onClick={download}>
+        <button type="button" className="primary" onClick={download}>
           Pobierz JSON
         </button>{' '}
         <button type="button" onClick={() => void copy()}>
