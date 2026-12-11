@@ -5,6 +5,8 @@ Aplikacja webowa, która wczytuje plik PDF, tworzy krótkie podsumowanie i zamie
 **Demo:** https://yassineldieb2-hrd.github.io/pdf-insight/
 **Wygląd:** kolory, typografia i układ kart według projektu z Google Stitch (przeniesione jako CSS, bez kopiowania kodu ekranów).
 
+![Wynik analizy przykładowego dokumentu w działającym demo](docs/img/demo.png)
+
 ## Architektura
 
 ```mermaid
